@@ -4,40 +4,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hybrid Snack - Camilan Kekinian</title>
+
   <style>
+    /* ===========================
+       MODE TERANG (WANITA)
+       =========================== */
     :root {
-      --color-primary: #3B82F6;
-      --color-secondary: #E0FdFE;
-      --color-dark: #1E3A8A;
+      --color-primary: #ff6f9f;      /* pink cerah */
+      --color-secondary: #ffe9f1;    /* pink muda pastel */
+      --color-dark: #d63f78;         /* magenta lembut */
       --color-light: #ffffff;
-      --color-accent: #60A5FA;
+      --color-accent: #ff8bb5;       /* pink lembut */
       --color-footer-text: black;
-      --color-card-bg: #BFDBFE;
-      --color-hero-bg: #BFDBFE;
-      --color-footer-bg: #1E3A8A;
-      --color-text: #1E293B; /* DITAMBAHKAN agar dark mode berfungsi */
-    }
-    [data-theme="dark"] {
-      --color-primary: #60A5FA;
-      --color-secondary: #1E3A8A;
-      --color-dark: #BFDBFE;
-      --color-light: #1E293B;
-      --color-accent: #3B82F6;
-      --color-card-bg: #0F172A;
-      --color-text: #E2E8F0;
-      --color-footer-text: #E2E8F0;
-      --color-hero-bg: #0F172A;
-      --color-footer-bg: #0F172A;
+
+      --color-card-bg: #ffdae9;
+      --color-hero-bg: #ffd7e5;
+
+      --logo-ring: #ff7faf;          /* lingkaran logo pink */
     }
 
+    /* ===========================
+       MODE GELAP (PRIA)
+       =========================== */
+    [data-theme="dark"] {
+      --color-primary: #3B82F6;     /* biru terang */
+      --color-secondary: #0F172A;   /* hitam ke-biru2an */
+      --color-dark: #1E3A8A;        /* navy */
+      --color-light: #1E293B;
+      --color-accent: #60A5FA;      /* biru muda */
+      --color-footer-text: #E2E8F0;
+
+      --color-card-bg: #1E293B;
+      --color-hero-bg: #0b1120;
+
+      --logo-ring: #3B82F6;         /* lingkaran biru elegan */
+    }
+
+
+    /* ===========================
+       UMUM
+       =========================== */
     body {
       font-family: 'Poppins', sans-serif;
       margin: 0;
       background-color: var(--color-secondary);
-      color: var(--color-text);
+      color: var(--color-footer-text);
       transition: all 0.4s ease;
     }
 
+    /* ===========================
+       HEADER
+       =========================== */
     .header {
       background-color: var(--color-light);
       display: flex;
@@ -49,9 +66,9 @@
       top: 0;
       z-index: 1000;
     }
+
     [data-theme="dark"] .header {
       background-color: #1E293B;
-      box-shadow: 0 2px 10px rgba(255,255,255,0.1);
     }
 
     .logo {
@@ -59,86 +76,104 @@
       font-weight: 700;
       color: var(--color-primary);
     }
+
     .nav a {
       text-decoration: none;
       color: var(--color-dark);
       margin-left: 25px;
       font-weight: 500;
     }
+
     [data-theme="dark"] .nav a {
-      color: var(--color-text);
+      color: #E2E8F0;
     }
+
     .toggle-btn {
       background: var(--color-primary);
       color: white;
       border: none;
       border-radius: 20px;
-      padding: 5px 5px;
+      padding: 7px 10px;
       cursor: pointer;
       font-weight: 600;
     }
 
+    /* ===========================
+       HERO
+       =========================== */
     .hero {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column; /* AGAR TENGAH BENERAN */
       align-items: center;
-      justify-content: space-between;
-      padding: 80px 5%;
+      justify-content: center;
+      padding: 250px 5%;
+      text-align: center;
       background-color: var(--color-hero-bg);
     }
-    .hero-text { max-width: 500px; flex: 1; }
-    .hero-text h1 { font-size: 3em; color: var(--color-dark); }
-    .hero-text h3 { margin-top: -10px; color: var(--color-primary); }
+
+    .hero-text h1 {
+      font-size: 3em;
+      color: var(--color-dark);
+    }
+
+    .hero-text p {
+      font-size: m;
+      color: var(--color-dark);
+    }
+
     .btn {
       background-color: var(--color-primary);
-      color: var(--color-light);
-      padding: 12px 30px;
+      color: white;
+      padding: 12px 60px;
       border-radius: 30px;
       text-decoration: none;
       font-weight: 600;
       border: none;
       cursor: pointer;
-      display: inline-block;
     }
-    .btn:hover { background-color: var(--color-dark); }
-
+    /* ===========================
+       LOGO BUNDER
+       =========================== */
     .hero-image {
-      width: 350px;
-      height: 350px;
+      width: 330px;
+      height: 330px;
       border-radius: 50%;
       overflow: hidden;
-      position: relative;
-      background: radial-gradient(circle at center, #ffffff 0%, black 100%);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2),
-                  0 0 0 8px var(--color-light);
-      border: 4px solid var(--color-primary);
-      transition: all 0.3s ease;
+      margin-top: -150px;
+      margin-bottom: 10px;
+      background: radial-gradient(circle, #ffffff 0%, #000000 100%);
+      border: 6px solid var(--logo-ring);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      transition: 0.3s ease;
     }
+
     .hero-image:hover {
-      transform: scale(1.03);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3),
-                  0 0 0 10px var(--color-primary);
+      transform: scale(1.05);
     }
+
     .hero-image img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
     }
 
-    /* PRODUK */
+    /* ===========================
+       PRODUK
+       =========================== */
     .products {
-      background-color: var(--color-light);
       padding: 80px 5%;
       text-align: center;
+      background-color: var(--color-light);
     }
+
     [data-theme="dark"] .products {
       background-color: var(--color-secondary);
     }
-    .products h2 {
-      font-size: 2.5em;
-      color: var(--color-dark);
-      margin-bottom: 50px;
+ .price {
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 10px;
+      display: block;
     }
 
     .product-grid {
@@ -147,55 +182,41 @@
       justify-content: center;
       gap: 30px;
     }
+
     .product-card {
       background-color: var(--color-card-bg);
       border-radius: 15px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
       width: 320px;
       overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
     }
+
     .product-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
     }
+    .product-card p{
+     font-size: 15px;
+    }
+
     .product-image {
-      height: 220px;
-      overflow: hidden;
-      border-bottom: 1px solid #e5e7eb;
+      height: 230px;
     }
+
     .product-image img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-    .product-card:hover .product-image img {
-      transform: scale(1.05);
-    }
-    .product-content {
-      padding: 25px;
-      text-align: left;
-    }
-    .product-content h3 {
-      color: var(--color-primary);
-      margin-bottom: 10px;
-      font-size: 1.4em;
-    }
-    .price {
-      font-weight: 700;
-      color: var(--color-accent);
-      margin-bottom: 10px;
-      display: block;
     }
 
+    /* ===========================
+       FOOTER
+       =========================== */
     .footer {
-      background-color: var(--color-footer-bg);
-      color: var(--color-footer-text);
+      background-color: var(--color-dark);
+      color: white;
+      padding: 12px;
       text-align: center;
-      padding: 10px 5%;
-      font-size: 1em;
     }
 
     /* Modal */
@@ -218,237 +239,202 @@
       max-width:400px;
       text-align:center;
     }
-
-    /* konsistenkan input modal agar sejajar */
-    #orderModal .modal-input {
-      width: 100%;
-      max-width: 100%;
+    #orderModal input {
+      width:90%;
       padding:10px;
-      margin:8px 0;
+      margin:5px 0;
       border-radius:8px;
       border:1px solid #ccc;
-      box-sizing: border-box;
-      display: block;
-      font-size: 15px;
     }
-    /* hidden class untuk menyembunyikan tanpa mengganggu layout saat ditampilkan */
-    #orderModal .modal-input.hidden {
-      display: none;
-    }
-
-    /* responsive tweak */
-    @media (max-width: 480px) {
-      #orderModal .modal-content { padding:20px; }
-      #orderModal .modal-input { font-size:14px; padding:8px; }
-    }
+    
+    
   </style>
 </head>
+
+
 <body data-theme="light">
+
+  <!-- HEADER -->
   <header class="header">
     <div class="logo">Hybrid Snack</div>
     <nav class="nav">
       <a href="#home">Beranda</a>
-      <a href="#products" id="lihatMenuBtn">Menu</a>
+      <a href="#products">Menu</a>
       <button class="toggle-btn" id="themeToggle">🌙/☀️</button>
     </nav>
   </header>
 
+  <!-- HERO -->
   <section class="hero" id="home">
+
     <div class="hero-image">
       <img src="https://i.imgur.com/86sFBf6.png" alt="Logo Hybrid Snack">
     </div>
+
     <div class="hero-text">
-      <h1>Camilan Bagus, Untuk kamu yang Tulus!</h1>
-      <p>Mau ngemil tapi sibuk aktivitas?</p>
-      <p>Tinggal klik, <b>Hybrid Snack</b> siap antar!!</p>
-      <h2>COD Khusus Wilayah UIN Madura</h2>
-      <a href="#products" id="lihatMenuBtnHero" class="btn">Lihat Menu</a>
+      <h1>Camilan Bagus, Untuk Kamu yang Tulus!</h1>
+      <a href="#products" class="btn">Lihat Menu</a>
+      <p><b>Hybrid Snack</b> memberikan pelayanan yang memuaskan untuk para konsumen, dengan fitur <b>COD (Cash On Delivery)</b> di semua area kampus <b>UIN MADURA</b></p>
     </div>
   </section>
 
+  <!-- PRODUK -->
   <section class="products" id="products">
     <h2>Menu Favorit Kami</h2>
 
     <div class="product-grid">
-      <!-- Bakkris -->
+
       <div class="product-card">
         <div class="product-image">
-          <img src="https://i.imgur.com/Eaw5spA.jpeg" alt="Bakkris">
+          <img src="https://i.imgur.com/WCTlcRT.jpeg">
         </div>
         <div class="product-content">
-          <h3>Bakkris (Bakdabak Krispi)</h3>
-          <span class="price">COMING SOON</span>
-          <p>Renyah, gurih, dan pedasnya bikin nagih!</p>
-          <button class="btn order-btn" data-product="Bakkris">Pesan Sekarang</button>
+          <h3>BAKKRIS (Bakdabak Krispi)</h3>
+          <p><b>Harga murah, rasanya gurih, dan pedasnya bikin nagih!</b></p>
+          <span class="price">Rp 3.000</span><br><br>
+          <button class="btn order-btn" data-product="Bakkris">Checkout</button>
         </div>
       </div>
 
-      <!-- Pisang Nudget -->
       <div class="product-card">
         <div class="product-image">
-          <img src="https://i.imgur.com/hVOZJN1.jpeg" alt="Pisang Nudget">
+          <img src="https://i.imgur.com/7cs5ZgJ.jpeg">
         </div>
         <div class="product-content">
           <h3>Pisang Nudget</h3>
-          <span class="price">COMING SOON</span>
-          <p>Pisang manis berlapis coklat dan topping premium Gold Choco dan Keju.</p>
-          <button class="btn order-btn" data-product="Pisang Nudget">Pesan Sekarang</button>
+          <p><b>Pisang manis berlapis coklat dengan topping Gold Premium Choco dan Keju</b></p>
+          <span class="price">Rp 5.000</span><br><br>
+          <button class="btn order-btn" data-product="Pisang Nudget">Checkout</button>
         </div>
       </div>
 
-      <!-- Teri Crispy -->
       <div class="product-card">
         <div class="product-image">
-          <img src="https://i.imgur.com/zjtEfrd.jpeg" alt="Teri Crispy">
+          <img src="https://i.imgur.com/i46cyji.jpeg">
+        </div>
+        <div class="product-content">
+          <h3>Kopi Tubruk</h3>
+          <p><b>Dengan cara suduh yang berbeda, menciptakan rasa khas kopi yang fantastic</b></p>
+          <span class="price">Rp 3.000</span><br><br>
+          <button class="btn order-btn" data-product="Kopi Tubruk">Checkout</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://i.imgur.com/zjtEfrd.jpeg">
         </div>
         <div class="product-content">
           <h3>Teri Crispy</h3>
-          <span class="price">Rp 14.000</span>
-          <p>Dengan dua varian rasa, teri crispy Original dan balado, renyah, gurih, dan bergizi!</p>
-          <button class="btn order-btn" data-product="Teri Crispy">Pesan Sekarang</button>
+         <p><b>Makanan bergizi dipadukan dengan sedapnya balado, membuat rasa lebih mantapp!</b></p>
+          <span class="price">Rp 13.000</span><br><br>
+          <button class="btn order-btn" data-product="Teri Crispy">Checkout</button>
         </div>
       </div>
 
-      <!-- Es Lumut -->
-      <div class="product-card">
-        <div class="product-image">
-          <img src="https://i.imgur.com/7mqwwWo.jpeg" alt="Es Lumut Segar">
-        </div>
-        <div class="product-content">
-          <h3>Es Lumut Segar</h3>
-          <span class="price">COMING SOON</span>
-          <p>Minuman dingin viral dengan jelly lumut pandan, susu kental manis, dan es segar!</p>
-          <button class="btn order-btn" data-product="Es Lumut">Pesan Sekarang</button>
-        </div>
-      </div>
     </div>
   </section>
 
   <footer class="footer">
-    <p>© 2025 Hybrid Snack | Dibuat dengan cinta untuk kamu yang setia</p>
+    © 2025 Hybrid Snack
   </footer>
+
 
   <!-- Modal Form -->
   <div id="orderModal">
     <div class="modal-content">
       <h3>Isi Data Pemesanan COD</h3>
-      <p id="selectedProduct" style="font-weight:600; margin-bottom:12px;"></p>
-
-      <!-- gunakan kelas modal-input agar semua input sejajar -->
-      <input class="modal-input" type="text" id="name" placeholder="Nama">
-      <input class="modal-input" type="text" id="lokasi" placeholder="Lokasi Cth: (Gedung F Ruangan 22)">
-      <!-- varian pakai kelas dan tersembunyi dengan .hidden agar saat ditampilkan tampil sejajar -->
-      <input class="modal-input hidden" type="text" id="varian" placeholder="Varian: Original / Balado">
-      <input class="modal-input" type="number" id="jumlah" placeholder="Jumlah Porsi" min="1">
+      <p id="selectedProduct" style="font-weight:600; margin-bottom:15px;"></p>
+      <input type="text" id="name" placeholder="Nama">
+      <input type="text" id="lokasi" placeholder="Lokasi Cth: (Gedung F Ruangan 22)">
+      <input type="number" id="jumlah" placeholder="Jumlah Porsi" min="1">
       <button id="sendOrder" class="btn" style="margin-top:10px;">Checkout</button><br>
       <button id="closeModal" class="toggle-btn" style="margin-top:10px;">Tutup</button>
     </div>
   </div>
 
   <script>
-    // ==== DARK MODE TOGGLE ====
     const toggleBtn = document.getElementById('themeToggle');
     const body = document.body;
     toggleBtn.addEventListener('click', () => {
-      const currentTheme = body.getAttribute('data-theme') || 'light';
+      const currentTheme = body.getAttribute('data-theme');
       const newTheme = currentTheme === 'light' ? 'dark' : 'light';
       body.setAttribute('data-theme', newTheme);
-      toggleBtn.textContent = newTheme === 'light' ? '🌙/☀️' : '🌙/☀️';
+      toggleBtn.textContent = newTheme === 'light' ? '🌙 Mode' : '☀️ Mode';
     });
 
-    // ==== MODAL PESAN ====
     const orderButtons = document.querySelectorAll('.order-btn');
     const modal = document.getElementById('orderModal');
     const selectedProduct = document.getElementById('selectedProduct');
     const sendOrder = document.getElementById('sendOrder');
     const closeModal = document.getElementById('closeModal');
-    const varianInput = document.getElementById('varian');
     let productName = '';
 
     orderButtons.forEach(button => {
       button.addEventListener('click', () => {
         productName = button.dataset.product;
         selectedProduct.textContent = `Produk: ${productName}`;
-        // tampilkan modal
         modal.style.display = 'flex';
-
-        // Tampilkan varian hanya untuk Teri Crispy — pakai class toggle agar styling konsisten
-        const needsVarian = productName.toLowerCase().includes('teri crispy');
-        varianInput.classList.toggle('hidden', !needsVarian);
-        // jika ditampilkan, set required dan fokus untuk pengalaman pengguna
-        varianInput.required = needsVarian;
-        if (needsVarian) {
-          // fokus sedikit delay agar modal sudah visible
-          setTimeout(() => varianInput.focus(), 120);
-        } else {
-          varianInput.value = '';
-        }
       });
     });
 
-    // tombol tutup modal
     closeModal.addEventListener('click', () => {
       modal.style.display = 'none';
-      // reset varian dan sembunyikan kembali
-      varianInput.value = '';
-      varianInput.classList.add('hidden');
-      varianInput.required = false;
     });
 
-    // tutup bila klik di luar konten
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.style.display = 'none';
-        varianInput.value = '';
-        varianInput.classList.add('hidden');
-        varianInput.required = false;
-      }
-    });
-
-    // kirim pesan WA
     sendOrder.addEventListener('click', () => {
       const name = document.getElementById('name').value.trim();
       const lokasi = document.getElementById('lokasi').value.trim();
       const jumlah = document.getElementById('jumlah').value.trim();
-      const varian = varianInput.value.trim();
-      // jika varian diperlukan tapi kosong, minta isi
-      if (!name || !lokasi || !jumlah || (varianInput.required && !varian)) {
+      if (!name || !lokasi || !jumlah) {
         alert('Harap isi semua data sebelum melanjutkan.');
         return;
       }
       const phone = '6289653881348';
-      const rawMessage =
-        `Assalamualaikum Hybrid Snack!\n\n` +
-        `Saya ingin memesan:\n🍴 ${productName}` +
-        (varian ? `\n🌶️ Varian: ${varian}` : '') +
-        `\n📦 Jumlah: ${jumlah} porsi\n\n` +
-        `👤 Atas Nama: ${name}\n📍 Lokasi: ${lokasi}\n\nTerima kasih kak! 😊`;
-      const message = encodeURIComponent(rawMessage);
+      const message = `*Assalamualaikum Hybrid Snack!*%0A%0A` +
+        `Saya ingin memesan:%0A🍴 *${productName}*%0A📦 Jumlah: *${jumlah} porsi*%0A%0A` +
+        `👤 Atas Nama: *${name}*%0A🎓 Lokasi: *${lokasi}*%0A%0ATerima kasih kak! 😊`;
       window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
       modal.style.display = 'none';
-      // reset inputs
-      document.getElementById('name').value = '';
-      document.getElementById('lokasi').value = '';
-      document.getElementById('jumlah').value = '';
-      varianInput.value = '';
-      varianInput.classList.add('hidden');
-      varianInput.required = false;
-    });
-
-    // ==== SCROLL KE MENU ====
-    function tampilkanMenu() {
-      const menuSection = document.getElementById('products');
-      if (menuSection) menuSection.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    document.getElementById('lihatMenuBtn')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      tampilkanMenu();
-    });
-    document.getElementById('lihatMenuBtnHero')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      tampilkanMenu();
     });
   </script>
+  <script>
+  // Tombol “Lihat Menu” (di hero atau di header)
+  const lihatMenuBtn = document.getElementById('lihatMenuBtn');
+  const lihatMenuBtnHero = document.getElementById('lihatMenuBtnHero');
+  const menuSection = document.getElementById('products'); // ID dari bagian menu
+
+  function tampilkanMenu() {
+    if (menuSection) {
+      menuSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  if (lihatMenuBtn) {
+    lihatMenuBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      tampilkanMenu();
+    });
+  }
+
+  if (lihatMenuBtnHero) {
+    lihatMenuBtnHero.addEventListener('click', (e) => {
+      e.preventDefault();
+      tampilkanMenu();
+    });
+  }
+</script>
+  <!-- SCRIPT DARK MODE -->
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+    const body = document.body;
+
+    toggleBtn.addEventListener("click", () => {
+      const mode = body.getAttribute("data-theme") === "light" ? "dark" : "light";
+      body.setAttribute("data-theme", mode);
+      toggleBtn.textContent = mode === "light" ? "🌙 / ☀️" : "☀️ / 🌙";
+    });
+  </script>
+
 </body>
 </html>
